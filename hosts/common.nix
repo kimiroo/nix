@@ -1,5 +1,5 @@
 # 모든 기기 공통 설정
-{ hostname, pkgs, ... }:
+{ hostname, pkgs, lib, ... }:
 {
   networking.hostName = hostname;
 
