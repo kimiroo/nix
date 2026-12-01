@@ -16,9 +16,6 @@
     gh
   ];
 
-  # 매일 업데이트: pull → lock 갱신 → 빌드 → 커밋·푸시
-  environment.shellAliases.nup =
-    "git -C ~/nixos pull --rebase && nix flake update --flake ~/nixos && sudo nixos-rebuild switch --flake ~/nixos && git -C ~/nixos commit -am 'flake.lock update' && git -C ~/nixos push";
   # 업데이트 없이 설정만 적용
   environment.shellAliases.nsw = "sudo nixos-rebuild switch --flake ~/nixos";
 }
