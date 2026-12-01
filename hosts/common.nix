@@ -6,10 +6,14 @@
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   nixpkgs.config.allowUnfree = true;
 
+  boot.kernelPackages =
+    pkgs.linuxKernel.packages.${(lib.importJSON ../kernel.json).kernel};
+
   environment.systemPackages = with pkgs; [
     git
     vim
     wget
+    gh
   ];
 
   # 매일 업데이트: pull → lock 갱신 → 빌드 → 커밋·푸시
