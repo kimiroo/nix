@@ -1,6 +1,8 @@
 # 모든 기기 공통 설정
 { hostname, pkgs, lib, ... }:
 {
+  imports = [ ../modules/nup.nix ];
+
   networking.hostName = hostname;
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
